@@ -51,7 +51,7 @@ export default function AdminApp() {
       <div className="min-h-screen bg-mist lg:grid lg:grid-cols-[16rem_1fr]">
         <aside className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-ink p-4 transition-transform lg:static lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="mb-6 flex items-center justify-between px-2">
-            <Link to="/admin" className="flex items-center gap-2"><img src="/brand/simbolo-adn.png" alt="" className="h-8 w-auto" /><span className="font-extrabold tracking-wide text-white">BIOQUNS</span></Link>
+            <Link to="/admin" className="flex items-center gap-2"><img src="/brand/adn.png" alt="" className="h-8 w-auto" /><span className="font-extrabold tracking-wide text-white">BIOQUNS</span></Link>
             <button className="text-white lg:hidden" onClick={() => setOpen(false)} aria-label="Cerrar menú"><X className="h-5 w-5" /></button>
           </div>
           <div className="flex-1 overflow-y-auto">{nav}</div>

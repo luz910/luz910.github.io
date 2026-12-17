@@ -29,11 +29,17 @@ export function DnaSymbol({ className = '', alt = '', spin = true }: { className
   return (
     <img
       ref={ref}
-      src="/brand/simbolo-adn.png"
+      src="/brand/adn.png"
       alt={alt}
       aria-hidden={alt ? undefined : true}
       className={`dna-spin select-none ${className}`}
       draggable={false}
+      // Si la imagen no llega, se intenta una vez más; si vuelve a fallar, se oculta (nunca se ve el "?")
+      onError={(e) => {
+        const img = e.currentTarget;
+        if (!img.dataset.retry) { img.dataset.retry = '1'; img.src = `/brand/adn.png?r=${Date.now()}`; }
+        else img.style.visibility = 'hidden';
+      }}
       width={267}
       height={364}
     />
@@ -44,7 +50,7 @@ export function DnaSymbol({ className = '', alt = '', spin = true }: { className
 export function DnaLoader({ label = 'Cargando…', className = '' }: { label?: string; className?: string }) {
   return (
     <div role="status" className={`flex flex-col items-center justify-center gap-3 py-16 text-sm text-mute ${className}`}>
-      <img src="/brand/simbolo-adn.png" alt="" aria-hidden className="dna-loading h-12 w-auto" />
+      <img src="/brand/adn.png" alt="" aria-hidden className="dna-loading h-12 w-auto" />
       <span>{label}</span>
     </div>
   );

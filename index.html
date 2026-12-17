@@ -20,5 +20,17 @@
     <div id="root"></div>
     <noscript>Para ver este sitio necesitás habilitar JavaScript.</noscript>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Si la página no terminó de cargar (queda en blanco), se recarga sola una vez -->
+    <script>
+      (function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (!root || root.children.length) return;
+          try { if (sessionStorage.getItem('bq-recarga')) return; sessionStorage.setItem('bq-recarga', '1'); } catch (e) { return; }
+          var q = location.search ? location.search + '&' : '?';
+          location.replace(location.pathname + q + 'r=' + Date.now() + location.hash);
+        }, 12000);
+      })();
+    </script>
   </body>
 </html>

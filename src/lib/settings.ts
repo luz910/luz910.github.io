@@ -40,7 +40,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   logos: {
     uns: { label: 'Universidad Nacional del Sur', url: '/logos/uns.png' },
-    bioquns: { label: 'BIOQUNS', url: '/brand/simbolo-adn.png' },
+    bioquns: { label: 'BIOQUNS', url: '/brand/adn.png' },
     dirEaD: { label: 'DirEaD', url: '/logos/dirEaD.png' },
   },
   newsletter: {

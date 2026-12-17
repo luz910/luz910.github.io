@@ -25,5 +25,9 @@ async function start() {
       </QueryClientProvider>
     </StrictMode>,
   );
+  // La página cargó bien: se borra la marca de "recarga automática" y el ?r= de la dirección
+  try { sessionStorage.removeItem('bq-recarga'); } catch { /* sin almacenamiento */ }
+  const u = new URL(location.href);
+  if (u.searchParams.has('r')) { u.searchParams.delete('r'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
 }
 start();
